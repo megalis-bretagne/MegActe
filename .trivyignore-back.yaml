@@ -72,3 +72,15 @@ vulnerabilities:
       Temporary exception for a vulnerability in the Debian runtime dependency
       libuuid1. The backend runs as a non-root user without mount privileges;
       review when the DHI base image is updated.
+  - id: CVE-2026-107494
+    expired_at: 2026-12-31
+    statement: >-
+      Temporary exception for a vulnerability in the Debian runtime OpenSSL
+      dependencies libssl3t64, openssl and openssl-provider-legacy; review when
+      the DHI base image is updated.
+  - id: CVE-2026-124709
+    expired_at: 2026-12-31
+    statement: >-
+      Temporary exception for a vulnerability in the Debian runtime OpenSSL
+      dependencies libssl3t64, openssl and openssl-provider-legacy; review when
+      the DHI base image is updated.
