@@ -1,5 +1,4 @@
-FROM dhi.io/node:26.13.1-debian13-dev@sha256:00ef551fd0a27ea1ed732302f798604eff5221ee102bb359110c31b209af7a92 AS build
-
+FROM dhi.io/node:26.13.1-debian13-dev@sha256:2d3072ac40464edf4a088e5eda3be5a2fe270c429da0abb94d7b666bdd87b64b AS build
 WORKDIR /nuxt-app
 
 COPY --link nuxt-web-app/package.json /nuxt-app/package.json
@@ -11,7 +10,7 @@ COPY --link VERSION /nuxt-app/VERSION
 
 RUN npm run build
 
-FROM dhi.io/node:26.13.1-debian13@sha256:25ed2b0240365e3b459cb22934e87557115b95f1f3cf5dab5dca45f80d5987de
+FROM dhi.io/node:26.13.1-debian13@sha256:5ce0671dae0571eba5a62d5ef0c6c81d15c3b33ea11673c6852edb14f9f46f5e
 
 ARG PORT=3000
 

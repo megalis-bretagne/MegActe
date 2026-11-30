@@ -1,5 +1,4 @@
-FROM dhi.io/python:3.14.10-debian13-dev@sha256:d43af3feac6200c6d6ebd2000d8833779bd69260bb91d9035aaaa0b0635f705f AS build
-
+FROM dhi.io/python:3.14.10-debian13-dev@sha256:7bf1aa8dfe7e482756010c0eb3c343b51fb0d88492c73019d08ee314ed316f0e AS build
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
 
 ARG APP_PATH=/megacte-back
@@ -12,7 +11,7 @@ RUN uv sync --frozen --no-build --no-dev
 COPY app/ ./app/
 COPY config ./config
 
-FROM dhi.io/python:3.14.10-debian13@sha256:d20d953b545c83acd9e1b6b6b6d27cf14de38e6a39689334f71454c33cf41893
+FROM dhi.io/python:3.14.10-debian13@sha256:814e5be216d2488f8df21303580f18d05273068841f0de5e1676e215c074ac5d
 
 ARG APP_PATH=/megacte-back
 
