@@ -37,7 +37,7 @@
     "@primevue/nuxt-module": "^4.5.5",
     "@sidebase/nuxt-auth": "^1.4.0",
     "@vitest/coverage-v8": "^5.1.1",
-    "@vue/test-utils": "^2.5.1",
+    "@vue/test-utils": "^2.6.0",
     "eslint": "^10.4.0",
     "eslint-config-prettier": "^10.1.8",
     "happy-dom": "^21.0.4",
