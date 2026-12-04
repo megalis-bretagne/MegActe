@@ -1,4 +1,8 @@
 import type { FetchError } from "ofetch";
+import {
+  getAllowedFileExtensions,
+  getFileAcceptAttribute,
+} from "~/utils/file-format";
 
 type SavePhase = "step1" | "single-send" | "step2-save" | "step2-send";
 const ORIENTATION_STATUS_DELAY_MS = 3000;
@@ -224,10 +228,16 @@ export function useDocumentSave(
       for (const [key, files] of Object.entries(state.pendingFiles.value)) {
         if (!files.length) continue;
         const def = state.fluxDef.value[key];
-        const accept = parseAcceptFromComment(def?.commentaire ?? null);
+        const accept = getFileAcceptAttribute(
+          getAllowedFileExtensions(
+            props.fluxType,
+            state.formData.value.acte_nature,
+            def?.multiple ?? false
+          )
+        );
         const invalid = findInvalidFileName(files, accept);
         if (invalid) {
-          const formats = (accept ?? ".pdf")
+          const formats = accept
             .split(",")
             .map((ext) => ext.trim().replace(".", "").toUpperCase())
             .join(", ");

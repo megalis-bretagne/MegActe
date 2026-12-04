@@ -1,4 +1,8 @@
 import type { FetchError } from "ofetch";
+import {
+  getAllowedFileExtensions,
+  getFileAcceptAttribute,
+} from "~/utils/file-format";
 
 export async function useDocumentEdit(props: {
   entiteId: number;
@@ -123,6 +127,14 @@ export async function useDocumentEdit(props: {
         const def = fluxDef.value[key];
         if (!def || def["no-show"]) return null;
         const commentaire = def.commentaire ?? null;
+        const allowedExtensions =
+          def.type === "file"
+            ? getAllowedFileExtensions(
+                props.fluxType,
+                formData.value.acte_nature,
+                def.multiple ?? false
+              )
+            : [];
         return {
           key,
           label: def.name ?? key.replace(/_/g, " "),
@@ -132,7 +144,9 @@ export async function useDocumentEdit(props: {
           selectValues: def.value ?? null,
           commentaire,
           accept:
-            def.type === "file" ? parseAcceptFromComment(commentaire) : null,
+            def.type === "file"
+              ? getFileAcceptAttribute(allowedExtensions)
+              : null,
           readonly:
             !!def["read-only"] ||
             (key === "envoi_depot" &&
@@ -169,8 +183,7 @@ export async function useDocumentEdit(props: {
 
     if (!formData.value.acte_nature) {
       const options = fluxDef.value.acte_nature?.value as
-        | Record<string, string>
-        | undefined;
+        Record<string, string> | undefined;
       if (options) formData.value.acte_nature = Object.keys(options)[0];
     }
     if (!formData.value.date_de_lacte)
@@ -187,7 +200,6 @@ export async function useDocumentEdit(props: {
 
   function onFileChange(key: string, event: Event) {
     const MAX_TOTAL_FILE_SIZE = 150 * 1024 * 1024;
-    const ACTE_EXTENSIONS = ["pdf", "doc", "docx", "odt"];
     const input = event.target as HTMLInputElement;
     if (!input.files?.length) return;
     const newFiles = Array.from(input.files);
@@ -208,9 +220,11 @@ export async function useDocumentEdit(props: {
     const accepted: File[] = [];
     let duplicateName: string | null = null;
     let invalidFileName: string | null = null;
-    const allowedExtensions = fluxDef.value[key]?.multiple
-      ? ["pdf"]
-      : ACTE_EXTENSIONS;
+    const allowedExtensions = getAllowedFileExtensions(
+      props.fluxType,
+      formData.value.acte_nature,
+      fluxDef.value[key]?.multiple ?? false
+    );
     for (const file of newFiles) {
       const extension = file.name.split(".").pop()?.toLowerCase();
       if (!extension || !allowedExtensions.includes(extension)) {
@@ -229,14 +243,17 @@ export async function useDocumentEdit(props: {
     }
 
     if (invalidFileName) {
-      const formats = allowedExtensions.map((extension) => `.${extension}`).join(", ");
+      const formats = allowedExtensions
+        .map((extension) => `.${extension}`)
+        .join(", ");
       fileError.value = `Le fichier « ${invalidFileName} » n'est pas dans un format accepté (formats acceptés : ${formats}).`;
     }
 
     const currentTotalSize = Object.values(pendingFiles.value)
       .flat()
       .reduce((total, file) => total + file.size, 0);
-    const newTotalSize = currentTotalSize + accepted.reduce((total, file) => total + file.size, 0);
+    const newTotalSize =
+      currentTotalSize + accepted.reduce((total, file) => total + file.size, 0);
     if (newTotalSize > MAX_TOTAL_FILE_SIZE) {
       fileError.value =
         "Le fichier n'a pas pu être ajouté, la taille totale des documents dépasse les 150 Mo";
