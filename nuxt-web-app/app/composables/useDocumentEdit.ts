@@ -2,6 +2,7 @@ import type { FetchError } from "ofetch";
 import {
   getAllowedFileExtensions,
   getFileAcceptAttribute,
+  getFileFormatMessage,
 } from "~/utils/file-format";
 
 export async function useDocumentEdit(props: {
@@ -127,6 +128,8 @@ export async function useDocumentEdit(props: {
         const def = fluxDef.value[key];
         if (!def || def["no-show"]) return null;
         const commentaire = def.commentaire ?? null;
+        const isFile = def.type === "file";
+        const isAnnex = def.multiple ?? false;
         const allowedExtensions =
           def.type === "file"
             ? getAllowedFileExtensions(
@@ -142,11 +145,14 @@ export async function useDocumentEdit(props: {
           required: def.requis ?? false,
           multiple: def.multiple ?? false,
           selectValues: def.value ?? null,
-          commentaire,
-          accept:
-            def.type === "file"
-              ? getFileAcceptAttribute(allowedExtensions)
-              : null,
+          commentaire: isFile
+            ? getFileFormatMessage(
+                props.fluxType,
+                formData.value.acte_nature,
+                isAnnex
+              )
+            : commentaire,
+          accept: isFile ? getFileAcceptAttribute(allowedExtensions) : null,
           readonly:
             !!def["read-only"] ||
             (key === "envoi_depot" &&
