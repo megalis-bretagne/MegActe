@@ -21,7 +21,7 @@
     "@peterbud/nuxt-query": "^1.13.0",
     "@primeuix/themes": "^2.0.3",
     "chart.js": "^4.6.2",
-    "next-auth": "^4.24.15",
+    "next-auth": "4.21.1",
     "nuxt": "^4.7.0",
     "primeicons": "^7.0.0",
     "primevue": "^4.5.5",

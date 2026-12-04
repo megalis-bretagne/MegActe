@@ -11,6 +11,9 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+      # @sidebase/nuxt-auth@1.4.0 requires next-auth ~4.21.1.
+      - dependency-name: "next-auth"
+        versions: [">= 4.22.0"]
     labels:
       - "dependencies"
       - "python"
