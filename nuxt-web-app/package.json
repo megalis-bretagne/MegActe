@@ -39,7 +39,7 @@
     "@vitest/coverage-v8": "^5.1.1",
     "@vue/test-utils": "^2.5.1",
     "eslint": "^10.4.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "happy-dom": "^21.0.4",
     "playwright-core": "^1.65.0",
     "prettier": "3.10.1",
